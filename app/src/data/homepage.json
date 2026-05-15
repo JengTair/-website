@@ -1,0 +1,109 @@
+{
+  "hero": {
+    "title": "正台國際有限公司",
+    "subtitle": "頂尖 IP 授權與客製化包裝專家",
+    "description": "官方授權保證，結合高品質印刷工藝。從規格諮詢到成品交付，為您的品牌打造最合身的包裝方案。",
+    "backgroundImage": "/images/hero-background.jpg",
+    "cta": {
+      "primary": {
+        "text": "立即詢價",
+        "href": "/quote"
+      },
+      "secondary": {
+        "text": "探索產品",
+        "href": "#products"
+      }
+    }
+  },
+  "products": [
+    {
+      "icon": "ip",
+      "tag": "IP 授權商品",
+      "title": "授權 IP 品牌商品",
+      "description": "正式取得蠟筆小新、三麗鷗系列等知名 IP 授權，結合高品質印刷技術，賦予品牌獨家吸睛魅力。官方授權保證，讓您的產品在貨架上脫穎而出。",
+      "highlight": "蠟筆小新・三麗鷗・官方授權"
+    },
+    {
+      "icon": "sticker",
+      "tag": "貼紙製造",
+      "title": "專業貼紙製造",
+      "description": "30 年製造經驗，支援亮面、霧面、透明、鐳射等多種材質，滿足零售、工業、食品、醫療等各產業特殊規格需求，SGS 認證品質。",
+      "highlight": "多材質・SGS 認證・大量客製"
+    },
+    {
+      "icon": "packaging",
+      "tag": "客製化軟包裝",
+      "title": "客製化軟包裝",
+      "description": "從設計、打樣到量產，提供全流程一站式服務。符合 REACH 環保標準，協助品牌快速上市，縮短開發週期，創造最大商業價值。",
+      "highlight": "一站式服務・環保材質・快速上市"
+    }
+  ],
+  "whyUs": [
+    {
+      "icon": "expertise",
+      "title": "專業技術",
+      "description": "30 年深耕 IP 授權與包裝印刷領域，擁有完整的設計與製造能力，技術細節精益求精。"
+    },
+    {
+      "icon": "quality",
+      "title": "高品質標準",
+      "description": "通過 SGS 認證、符合 REACH 環保標準，每批次出貨均嚴格品管，確保交到客戶手中的都是精品。"
+    },
+    {
+      "icon": "delivery",
+      "title": "高效交貨",
+      "description": "完善的生產排程與供應鏈管理，承諾交期，讓您的產品按時上架，把握每一個市場機會。"
+    }
+  ],
+  "portfolio": [
+    {
+      "title": "蠟筆小新系列",
+      "tag": "IP 授權",
+      "description": "官方授權蠟筆小新角色商品，精緻印刷工藝呈現經典卡通角色，深受消費者喜愛。",
+      "image": "/images/portfolio-shinchan.jpg"
+    },
+    {
+      "title": "三麗鷗系列",
+      "tag": "IP 授權",
+      "description": "Hello Kitty、布丁狗等三麗鷗旗下明星角色授權商品，質感與設計兼具，適合各年齡層。",
+      "image": "/images/portfolio-sanrio.jpg"
+    },
+    {
+      "title": "客製化軟包裝實績",
+      "tag": "軟包裝",
+      "description": "為多家國際品牌量身打造客製化包裝方案，從概念設計到批量生產一條龍服務。",
+      "image": "/images/portfolio-packaging.jpg"
+    }
+  ],
+  "contact": {
+    "title": "聯絡我們",
+    "subtitle": "有任何產品詢問或合作需求，歡迎填寫表單，我們將在一個工作日內回覆您。",
+    "address": "台灣",
+    "phone": "",
+    "email": "info@smilekid.com",
+    "website": "http://www.smilekid.com"
+  },
+  "navigation": [
+    {
+      "label": "產品服務",
+      "href": "#products"
+    },
+    {
+      "label": "關於我們",
+      "href": "/about"
+    },
+    {
+      "label": "聯絡我們",
+      "href": "#contact"
+    }
+  ],
+  "companyInfo": {
+    "name": "正台國際有限公司",
+    "name_en": "Jeng Tair International Limited",
+    "founded": 1993,
+    "description": "頂尖 IP 授權與客製化包裝專家，蠟筆小新・三麗鷗官方授權製造商",
+    "location": "台灣",
+    "website": "http://www.smilekid.com",
+    "email": "info@smilekid.com"
+  }
+}
