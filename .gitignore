@@ -1,0 +1,19 @@
+.spectra/
+openspec/.vector-search.db*
+
+# Node.js dependencies (npm install 可以重裝，不需要上傳)
+node_modules/
+**/node_modules/
+
+# Next.js build cache (npm run dev 會重建，不需要上傳)
+.next/
+**/.next/
+
+# Environment variables (密碼金鑰，絕對不能上傳)
+.env
+.env.local
+.env*.local
+
+# OS files
+.DS_Store
+Thumbs.db

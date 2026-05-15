@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand palette */
+  --navy: #132440;
+  --navy-dark: #16476A;
+  --teal: #3B9797;
+  --pink: #FDB5CE;
+  --silver: #6B7A8D;
+  --silver-light: #A8B4C0;
+
+  /* Backgrounds */
+  --background: #FFFFFF;
+  --bg-light: #F7F8FA;
+  --bg-section: #EEF1F5;
+
+  /* Foreground / text */
+  --foreground: #1A1C20;
+  --text-secondary: #4A5568;
+  --text-muted: #6B7A8D;
+
+  /* Borders */
+  --border: #E2E5EA;
+  --border-dark: #C8CDD6;
+
+  /* Feedback */
+  --success: #2E7D32;
+  --error: #C62828;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Noto Sans TC', 'Source Han Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'Helvetica Neue', Arial, sans-serif;
+}

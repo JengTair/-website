@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem \"D:\\\\正台\\\\Website\\\\openspec\\\\changes\" -Recurse -File | Sort-Object LastWriteTime -Descending | Select-Object -First 20 | ForEach-Object { \"$\\($_.LastWriteTime\\) $\\($_.FullName\\)\" })",
+      "PowerShell(Get-ChildItem \"D:\\\\正台\\\\Website\\\\openspec\\\\changes\\\\homepage-hero\" -Recurse -File | ForEach-Object { $_.FullName })",
+      "PowerShell(Get-ChildItem \"D:\\\\正台\\\\Website\\\\openspec\\\\specs\\\\homepage-hero\" -Recurse -File | ForEach-Object { $_.FullName })",
+      "PowerShell(Get-ChildItem \"D:\\\\正台\\\\Website\\\\app\" -Recurse -File | Select-Object -First 30 | ForEach-Object { $_.FullName })",
+      "PowerShell(Get-ChildItem \"D:\\\\正台\\\\Website\\\\app\\\\src\" -Recurse -File | ForEach-Object { $_.FullName } | Select-Object -First 40)",
+      "PowerShell(git *)",
+      "PowerShell(Get-ChildItem \"D:\\\\正台\\\\Website\\\\openspec\\\\specs\" -Recurse -File | ForEach-Object { $_.FullName })",
+      "PowerShell(Get-ChildItem \"D:\\\\正台\\\\Website\\\\app\\\\src\\\\app\" -Directory | ForEach-Object { $_.Name })",
+      "PowerShell(cd \"D:\\\\正台\\\\Website\\\\app\"; Start-Process powershell -ArgumentList \"-NoExit\", \"-Command\", \"npm run dev\" -WindowStyle Normal)"
+    ]
+  }
+}

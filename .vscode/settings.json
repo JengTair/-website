@@ -1,0 +1,13 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "npm run dev": true,
+        "/^\\$filesToCheck = @\\(\"Navigation\\.tsx\", \"Portfolio\\.tsx\", \"HomeFooter\\.tsx\", \"QuoteSteps\\.tsx\", \"StepForms\\.tsx\", \"StepModal\\.tsx\", \"QuoteForm\\.tsx\"\\); foreach \\(\\$file in \\$filesToCheck\\) \\{ \\$path = \"c:\\\\Users\\\\User\\\\Desktop\\\\正台Website\\\\app\\\\src\\\\components\\\\\\$file\"; if \\(Test-Path \\$path\\) \\{ Write-Output \"--- \\$file ---\"; Get-Content \\$path \\| Select-Object -First 20; Write-Output \"\\.\\.\\.\"; Get-Content \\$path \\| Select-Object -Last 10 \\} \\}$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^Get-Content \"c:\\\\Users\\\\User\\\\Desktop\\\\正台Website\\\\app\\\\src\\\\components\\\\Portfolio\\.tsx\" \\| Select-String -Pattern \"export default function Portfolio\" \\| ForEach-Object \\{ \\$_\\.LineNumber \\}$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}
