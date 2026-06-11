@@ -12,11 +12,13 @@ const SAND = '#E8DBB3';
 const CREAM = 'rgba(255,253,235,0.97)';
 const WHITE = '#FFFFFF';
 
-interface NavItem { label: string; href: string; }
+interface NavItem { label: string; href: string; children?: { label: string; href: string }[]; }
 interface NavigationProps { items: NavItem[]; }
 
 export default function Navigation({ items = [] }: NavigationProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (href.startsWith('/#')) {
@@ -48,8 +50,29 @@ export default function Navigation({ items = [] }: NavigationProps) {
           .nav-desktop { display: flex !important; }
           .nav-burger { display: none !important; }
         }
+        @media (max-width: 767px) {
+          .nav-container { padding: 0 16px !important; }
+        }
+        .nav-dropdown-wrap { position: relative; }
+        .nav-dropdown-panel {
+          position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+          background: #fff; border: 1px solid ${SAND}; border-radius: 10px;
+          box-shadow: 0 8px 24px rgba(0,0,0,.10);
+          min-width: 160px; padding: 14px 0 6px; z-index: 200;
+          animation: dd-in .15s ease;
+        }
+        @keyframes dd-in { from { opacity:0; transform: translateX(-50%) translateY(-4px); } to { opacity:1; transform: translateX(-50%) translateY(0); } }
+        .nav-dropdown-panel a {
+          display: block; padding: 10px 20px;
+          font-size: 14px; color: ${G500}; text-decoration: none;
+          transition: background .15s, color .15s;
+          white-space: nowrap;
+        }
+        .nav-dropdown-panel a:hover { background: #f7f3e8; color: ${G900}; }
+        .nav-dd-arrow { display: inline-block; margin-left: 4px; font-size: 10px; transition: transform .2s; vertical-align: middle; }
+        .nav-dd-arrow.open { transform: rotate(180deg); }
       `}</style>
-      <nav style={{
+      <nav className="nav-container" style={{
         maxWidth: 1140, margin: '0 auto',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         height: 64, padding: '0 32px',
@@ -62,9 +85,30 @@ export default function Navigation({ items = [] }: NavigationProps) {
         </a>
 
         {/* 桌機選單 — 右側（CSS media query 控制） */}
-        <div className="nav-desktop" style={{ display: 'flex', gap: 32, alignItems: 'center' }}>
+        <div className="nav-desktop" style={{ gap: 32, alignItems: 'center' }}>
           {items.map(item => {
             const isContact = item.label === '聯絡我們';
+            const hasChildren = item.children && item.children.length > 0;
+            if (hasChildren) {
+              return (
+                <div key={item.href} className="nav-dropdown-wrap"
+                  onMouseEnter={() => setOpenDropdown(item.label)}
+                  onMouseLeave={() => setOpenDropdown(null)}
+                >
+                  <span style={{ fontSize: 14, color: openDropdown === item.label ? G900 : G500, fontWeight: 500, cursor: 'pointer', transition: 'color .2s', userSelect: 'none' }}>
+                    {item.label}
+                    <span className={`nav-dd-arrow${openDropdown === item.label ? ' open' : ''}`}>▾</span>
+                  </span>
+                  {openDropdown === item.label && (
+                    <div className="nav-dropdown-panel">
+                      {item.children!.map(child => (
+                        <a key={child.href} href={child.href}>{child.label}</a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            }
             return (
               <a key={item.href} href={item.href}
                 style={isContact
@@ -112,6 +156,31 @@ export default function Navigation({ items = [] }: NavigationProps) {
         }}>
           {items.map(item => {
             const isContact = item.label === '聯絡我們';
+            const hasChildren = item.children && item.children.length > 0;
+            const expanded = mobileExpanded === item.label;
+            if (hasChildren) {
+              return (
+                <div key={item.href}>
+                  <div
+                    style={{ fontSize: 15, color: G500, fontWeight: 500, padding: '10px 0', borderBottom: expanded ? 'none' : `1px solid ${SAND}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer' }}
+                    onClick={() => setMobileExpanded(expanded ? null : item.label)}
+                  >
+                    {item.label}
+                    <span style={{ fontSize: 11, transition: 'transform .2s', display: 'inline-block', transform: expanded ? 'rotate(180deg)' : 'none' }}>▾</span>
+                  </div>
+                  {expanded && (
+                    <div style={{ background: '#f7f3e8', borderRadius: 8, padding: '4px 0', marginBottom: 4, borderBottom: `1px solid ${SAND}` }}>
+                      {item.children!.map(child => (
+                        <a key={child.href} href={child.href}
+                          style={{ display: 'block', fontSize: 14, color: G900, textDecoration: 'none', padding: '9px 16px' }}
+                          onClick={() => { setIsOpen(false); setMobileExpanded(null); }}
+                        >{child.label}</a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            }
             return (
               <a key={item.href} href={item.href}
                 style={{ fontSize: 15, color: isContact ? BLUE : G500, fontWeight: isContact ? 600 : 500, textDecoration: 'none', padding: '10px 0', borderBottom: `1px solid ${SAND}` }}

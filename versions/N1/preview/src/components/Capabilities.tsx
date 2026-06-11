@@ -37,6 +37,16 @@ export default function Capabilities({ capabilities }: CapabilitiesProps) {
         padding: '52px 40px',
       }}
     >
+      <style>{`
+        .cap-section { padding: 52px 40px; }
+        .cap-two-col { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; align-items: start; }
+        .cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+        @media (max-width: 767px) {
+          .cap-section { padding: 40px 20px; }
+          .cap-two-col { grid-template-columns: 1fr; gap: 32px; }
+          .cap-grid { grid-template-columns: 1fr 1fr; }
+        }
+      `}</style>
       <div style={{ maxWidth: 1160, margin: '0 auto' }}>
 
         {/* Eyebrow */}
@@ -52,7 +62,7 @@ export default function Capabilities({ capabilities }: CapabilitiesProps) {
         </h2>
 
         {/* Two-column: intro + capabilities grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 48, alignItems: 'start' }}>
+        <div className="cap-two-col">
 
           {/* Left: company intro */}
           <div>
@@ -79,7 +89,7 @@ export default function Capabilities({ capabilities }: CapabilitiesProps) {
           </div>
 
           {/* Right: 3×2 capabilities grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 2 }}>
+          <div className="cap-grid">
             {capExtended.map((cap, i) => (
               <div
                 key={i}

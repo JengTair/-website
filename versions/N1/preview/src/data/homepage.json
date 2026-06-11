@@ -62,7 +62,12 @@
   "navigation": [
     {
       "label": "產品",
-      "href": "/#products"
+      "href": "/#products",
+      "children": [
+        { "label": "IP授權商品", "href": "/products/ip-licensing" },
+        { "label": "貼紙製造", "href": "/products/sticker" },
+        { "label": "客製化包裝", "href": "/products/packaging" }
+      ]
     },
     {
       "label": "關於我們",

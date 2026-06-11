@@ -29,6 +29,13 @@ export default function Portfolio({ items }: PortfolioProps) {
       id="portfolio"
       style={{ background: NAVY, padding: '96px 40px' }}
     >
+      <style>{`
+        .portfolio-grid { grid-template-columns: 2fr 1fr 1fr !important; }
+        @media (max-width: 767px) {
+          .portfolio-grid { grid-template-columns: 1fr !important; }
+          #portfolio { padding: 48px 20px !important; }
+        }
+      `}</style>
       <div style={{ maxWidth: 1160, margin: '0 auto' }}>
         {/* Heading */}
         <div
@@ -57,6 +64,7 @@ export default function Portfolio({ items }: PortfolioProps) {
 
         {/* Asymmetric grid: 1 big + 2 small */}
         <div
+          className="portfolio-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: '2fr 1fr 1fr',

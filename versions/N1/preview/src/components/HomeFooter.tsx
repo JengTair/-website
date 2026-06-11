@@ -18,7 +18,15 @@ interface FooterProps {
 export default function HomeFooter({ companyName, companyDescription, email, location, navigation = [], year }: FooterProps) {
   return (
     <footer style={{ background: CREAM, borderTop: `4px solid ${BLUE}` }}>
-      <div style={{ maxWidth: 1160, margin: '0 auto', padding: '48px 40px 32px', display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: 48 }}>
+      <style>{`
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; padding: 48px 40px 32px; }
+        .footer-bottom { padding: 24px 40px; }
+        @media (max-width: 767px) {
+          .footer-grid { grid-template-columns: 1fr; gap: 32px; padding: 40px 20px 24px; }
+          .footer-bottom { padding: 20px 20px; }
+        }
+      `}</style>
+      <div style={{ maxWidth: 1160, margin: '0 auto' }} className="footer-grid">
         <div>
           <a href="/" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
             <img src="/正台國際-LOGO-1.png" alt="正台國際" style={{ height: 48, width: 'auto', display: 'block' }} />
@@ -50,7 +58,7 @@ export default function HomeFooter({ companyName, companyDescription, email, loc
         </div>
       </div>
 
-      <div style={{ borderTop: `1px solid ${SAND}`, padding: '24px 40px', maxWidth: 1160, margin: '0 auto' }}>
+      <div className="footer-bottom" style={{ borderTop: `1px solid ${SAND}`, maxWidth: 1160, margin: '0 auto' }}>
         <p style={{ fontSize: 12, color: G500, margin: 0 }}>© {year} {companyName}. All rights reserved.</p>
       </div>
     </footer>

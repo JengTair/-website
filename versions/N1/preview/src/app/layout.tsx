@@ -1,15 +1,26 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Playfair_Display, Poppins, Noto_Sans_TC } from 'next/font/google';
 import './globals.css';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin', 'cyrillic'],
+const playfair = Playfair_Display({
+  variable: '--font-heading',
+  weight: ['400', '600', '700'],
+  subsets: ['latin'],
+  preload: false,
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const poppins = Poppins({
+  variable: '--font-latin',
+  weight: ['400', '500', '600', '700'],
   subsets: ['latin'],
+  preload: false,
+});
+
+const notoSans = Noto_Sans_TC({
+  variable: '--font-body',
+  weight: ['400', '500', '700'],
+  subsets: ['latin'],
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -30,7 +41,7 @@ export default function RootLayout({
   return (
     <html
       lang="zh-TW"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
+      className={`${playfair.variable} ${poppins.variable} ${notoSans.variable} h-full antialiased scroll-smooth`}
     >
       <head>
         <meta charSet="utf-8" />
