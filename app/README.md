@@ -1,13 +1,21 @@
+
 # 正台國際官方網站
 
 **正台國際有限公司（Jeng Tair International）** 官網前端專案。  
 46 年貼紙設計製造領導者，擁有三麗鷗、蠟筆小新等國際 IP 授權。
 
+## 線上網址
+
+| 環境 | URL |
+|------|-----|
+| Production (Vercel) | https://preview-eight-liard.vercel.app |
+| GitHub | https://github.com/Temple-YHChen/- |
+
 ## 技術棧
 
 | 項目 | 版本 |
 |------|------|
-| Next.js | 16.x (App Router) |
+| Next.js | 16.2.4 (App Router) |
 | React | 19.x |
 | TypeScript | 5.x |
 | Tailwind CSS | 4.x |
@@ -77,18 +85,13 @@ src/
 - **後台管理**：訂單、報價、客戶管理 Dashboard
 - **訂單追蹤**：客戶自助查詢訂單狀態
 
-## 版本預覽
+## 版本說明
 
-設計版本快照存放於 `public/sample/`，可直接用瀏覽器開啟：
-
-| 檔案 | 說明 |
-|------|------|
-| N1.html | N1 版本首頁快照 |
-| N1-1.html | N1-1 版本首頁（含産品瀏覽連結） |
-| N1-1-contact.html | N1-1 聯絡我們 |
-| N1-1-products-ip.html | N1-1 IP 授權商品頁 |
-| N1-1-products-sticker.html | N1-1 貼紙製造頁 |
-| N1-1-products-packaging.html | N1-1 客製化軟包裝頁 |
+| 資料夾 | 說明 | 狀態 |
+|--------|------|------|
+| `versions/N1/preview/` | **目前部署版本**，RWD 完整，已上 Vercel | ✅ 線上 |
+| `app/` | 開發中版本，含 AI 報價功能 | 🚧 開發中 |
+| `app-v2/` | 備用分支 | — |
 
 ## 相關文件
 
